@@ -18,6 +18,7 @@ import { PrescriptionPage } from './pages/PrescriptionPage.tsx';
 import { CourseDetailPage, StorePage } from './pages/StoreAndCourseDetail.tsx';
 import { StudentPanel } from './pages/StudentPanel.tsx';
 import { TechnicianPage } from './pages/TechnicianPage.tsx';
+import { staticAcademyFallback } from './static-fallback.ts';
 import type {
   AcademyBootstrapData,
   CourseItem,
@@ -54,7 +55,7 @@ export default function App() {
   const [selectedCourseId, setSelectedCourseId] = useState<number | null>(initialRoute.courseId);
   const [bootstrap, setBootstrap] = useState<AcademyBootstrapData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);\n  const [staticMode, setStaticMode] = useState(false);
 
   const [user, setUser] = useState<UserProfile | null>(null);
   const [enrolledCourseIds, setEnrolledCourseIds] = useState<number[]>([]);
@@ -79,7 +80,11 @@ export default function App() {
       }
       setLoadError(null);
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'خطا در اتصال به سرور');
+      // GitHub Pages serves static files only; keep the public learning pages
+      // usable even when the separate Express/API server is not configured.
+      setBootstrap(staticAcademyFallback);
+      setStaticMode(true);
+      setLoadError(null);
     } finally {
       setLoading(false);
     }
@@ -134,7 +139,7 @@ export default function App() {
         params.set('course', String(courseId));
       }
     }
-    const nextUrl = params.toString() ? `/?${params.toString()}` : '/';
+    const nextUrl = params.toString() ? `${import.meta.env.BASE_URL}?${params.toString()}` : import.meta.env.BASE_URL;
     if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
       window.history.pushState({}, '', nextUrl);
     }
@@ -389,6 +394,14 @@ export default function App() {
         <div className="fixed bottom-5 left-5 z-50 max-w-sm">
           <div className="glass-surface-strong rounded-2xl border-cyan-400/40 px-4 py-3 text-xs font-medium text-cyan-100 shadow-2xl">
             {toast}
+          </div>
+        </div>
+      )}
+
+      {staticMode && (
+        <div className="mx-auto mt-3 w-full max-w-7xl px-4 sm:px-6">
+          <div className="rounded-xl border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-xs leading-6 text-amber-100" role="status">
+            سایت در حالت نمایش عمومی اجرا شده است. برای ورود، ثبت‌نام، پرداخت، پنل دانشجو و مدیریت باید سرور API و پایگاه داده جداگانه فعال و به سایت متصل شوند.
           </div>
         </div>
       )}

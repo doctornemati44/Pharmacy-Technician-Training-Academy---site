@@ -137,7 +137,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ settings, us
 
         <div className="flex justify-center lg:col-span-4">
           <img
-            src="/src/assets/images/academy_glass_emblem_1797601969925.jpg"
+            src={`${import.meta.env.BASE_URL}src/assets/images/academy_glass_emblem_1797601969925.jpg`}
             alt="نماد شیشه‌ای آکادمی"
             referrerPolicy="no-referrer"
             className="h-56 w-56 rounded-3xl border border-white/20 object-cover shadow-2xl"

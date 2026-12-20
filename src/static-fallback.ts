@@ -1,0 +1,67 @@
+import type { AcademyBootstrapData } from './types/academy.ts';
+
+const base = import.meta.env.BASE_URL;
+
+export const staticAcademyFallback: AcademyBootstrapData = {
+  settings: {
+    academy_name_fa: 'آکادمی آموزش تکنسین داروخانه',
+    academy_name_en: 'PHARMACY TECHNICIAN EDUCATION ACADEMY',
+    telegram_bot_username: 'Packigmedicalbot',
+  },
+  courses: [
+    {
+      id: 1, slug: 'comprehensive-pharmacology-academy',
+      title: 'دوره جامع داروشناسی بالینی و داروخانه‌ای',
+      subtitle: 'آشنایی کاربردی با گروه‌های دارویی و نکات ایمنی',
+      category: 'pharmacology',
+      description: 'آموزش گروه‌های دارویی، نام‌های ژنریک و تجاری، اشکال دارویی و نکات مهم داروخانه.',
+      priceToman: 1850000, discountPercent: 20, finalPriceToman: 1480000,
+      priceStars: 150, coverImage: `${base}src/assets/images/course_pharmacology_1797601968431.jpg`,
+      instructor: 'تیم آموزشی آکادمی', durationLabel: '۱۸ ساعت آموزش', level: 'مقدماتی تا پیشرفته',
+      syllabus: ['اصول داروشناسی', 'گروه‌های دارویی پرکاربرد', 'نکات ایمنی و تداخلات'],
+      isPublished: true, isFeatured: true,
+    },
+    {
+      id: 2, slug: 'clinical-prescription-reading-mastery',
+      title: 'کارگاه تخصصی نسخه‌خوانی و اختصارات پزشکی',
+      subtitle: 'تمرین خواندن نسخه و شناخت اختصارات رایج',
+      category: 'prescription',
+      description: 'آشنایی با ساختار نسخه، اختصارات پزشکی و خطاهای رایج نسخه‌خوانی.',
+      priceToman: 1490000, discountPercent: 15, finalPriceToman: 1266500,
+      priceStars: 120, coverImage: `${base}src/assets/images/course_prescription_reading_1797601969190.jpg`,
+      instructor: 'تیم آموزشی آکادمی', durationLabel: '۱۴ ساعت آموزش', level: 'کاربردی',
+      syllabus: ['ساختار نسخه', 'اختصارات رایج', 'تمرین نسخه‌خوانی'],
+      isPublished: true, isFeatured: true,
+    },
+    {
+      id: 3, slug: 'pharmacy-technician-complete-bootcamp',
+      title: 'بسته کامل مهارت‌های تکنسین حرفه‌ای داروخانه',
+      subtitle: 'مهارت‌های پایه برای فعالیت در داروخانه',
+      category: 'technician',
+      description: 'آشنایی با وظایف تکنسین، انبارداری و اصول تحویل ایمن دارو.',
+      priceToman: 2200000, discountPercent: 25, finalPriceToman: 1650000,
+      priceStars: 180, coverImage: `${base}src/assets/images/course_pharmacy_technician_1797601969316.jpg`,
+      instructor: 'تیم آموزشی آکادمی', durationLabel: '۲۲ ساعت آموزش', level: 'مهارتی',
+      syllabus: ['وظایف تکنسین', 'انبارداری و زنجیره سرد', 'تحویل ایمن دارو'],
+      isPublished: true, isFeatured: true,
+    },
+    {
+      id: 4, slug: 'otc-and-dermocosmetic-consultation',
+      title: 'دوره مشاوره داروهای OTC و محصولات داروخانه‌ای',
+      subtitle: 'آشنایی با محصولات بدون نسخه و اصول ارجاع',
+      category: 'bundle',
+      description: 'آموزش مقدماتی محصولات OTC و اصول ارجاع موارد نیازمند بررسی داروساز.',
+      priceToman: 1290000, discountPercent: 10, finalPriceToman: 1161000,
+      priceStars: 100, coverImage: `${base}src/assets/images/course_otc_consultation_1797601970164.jpg`,
+      instructor: 'تیم آموزشی آکادمی', durationLabel: '۱۰ ساعت آموزش', level: 'تخصصی',
+      syllabus: ['داروهای بدون نسخه', 'مکمل‌ها', 'علائم هشدار و ارجاع'],
+      isPublished: true, isFeatured: true,
+    },
+  ],
+  drugs: [],
+  prescriptions: [],
+  technicianModules: [],
+  announcements: [],
+  stats: { coursesCount: 4, drugsCount: 0, prescriptionsCount: 0, examsCount: 0, questionsCount: 0 },
+  enrolledCourseIds: [],
+};

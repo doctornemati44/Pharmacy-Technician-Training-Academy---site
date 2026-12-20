@@ -57,7 +57,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="glass-surface-strong relative overflow-hidden rounded-3xl">
           <img
-            src="/src/assets/images/hero_pharmacy_academy_1797601969666.jpg"
+            src={`${import.meta.env.BASE_URL}src/assets/images/hero_pharmacy_academy_1797601969666.jpg`}
             alt="آزمایشگاه و فضای آموزشی آکادمی تکنسین داروخانه"
             referrerPolicy="no-referrer"
             className="absolute inset-0 h-full w-full object-cover opacity-35"
@@ -104,7 +104,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex items-center justify-center lg:col-span-5">
               <div className="glass-card flex w-full max-w-sm flex-col items-center rounded-3xl p-6 text-center">
                 <img
-                  src="/src/assets/images/academy_glass_emblem_1797601969925.jpg"
+                  src={`${import.meta.env.BASE_URL}src/assets/images/academy_glass_emblem_1797601969925.jpg`}
                   alt="نشان شیشه‌ای سه‌بعدی آکادمی تکنسین داروخانه"
                   referrerPolicy="no-referrer"
                   className="h-56 w-56 rounded-2xl border border-white/20 object-cover shadow-2xl"
