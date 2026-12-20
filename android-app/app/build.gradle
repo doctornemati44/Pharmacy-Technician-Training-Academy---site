@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ir.pharmacyacademy.lite'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ir.pharmacyacademy.lite"
+        // Android 7.0 (Nougat) and above — smooth hardware-accelerated WebView, NO Google Play required
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName "1.1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Sign with debug key by default so GitHub Actions produces a directly installable sideload APK
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // Zero external dependencies & zero Google Play Services for ultra-lightweight APK size
+}

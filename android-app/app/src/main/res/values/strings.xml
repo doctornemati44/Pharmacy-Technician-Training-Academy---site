@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">آکادمی دارو</string>
+    <string name="splash_subtitle">آکادمی آموزش تکنسین داروخانه</string>
+    <string name="academy_url">https://ais-pre-x5xdwgx7uuv2smrictlhvj-889031526400.us-east1.run.app</string>
+    <string name="offline_title">عدم اتصال به اینترنت</string>
+    <string name="offline_desc">لطفاً اتصال اینترنت گوشی را بررسی کنید. به‌محض برقراری ارتباط، صفحه به‌صورت خودکار باز می‌شود.</string>
+    <string name="retry">تلاش مجدد</string>
+    <string name="press_back_again">برای خروج دوباره دکمه بازگشت را بزنید</string>
+</resources>
